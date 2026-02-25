@@ -1,0 +1,42 @@
+name: Agent Task Flow Test
+on: [push, pull_request]
+jobs:
+  task-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Install deps
+        run: python -m pip install --upgrade pip jq
+      - name: Prepare minimal agent workspace
+        run: |
+          mkdir -p /tmp/agent-test/agents/active/firmware-core
+          # copy agent script from repo if present; otherwise fail early
+          if [ -f ./agents/firmware-core/agent.py ]; then
+            cp ./agents/firmware-core/agent.py /tmp/agent-test/agents/active/firmware-core/agent.py
+            chmod +x /tmp/agent-test/agents/active/firmware-core/agent.py
+          else
+            echo "agent.py not found in repo at ./agents/firmware-core/agent.py" && exit 1
+          fi
+      - name: Start agent in background
+        run: |
+          (cd /tmp/agent-test/agents/active/firmware-core && python3 agent.py &) 
+          sleep 1
+      - name: Run single-task flow
+        run: |
+          TASK_DIR=/tmp/agent-test/work/single-task
+          mkdir -p "$TASK_DIR"
+          chmod 0755 "$TASK_DIR"
+          ./orchestrator/run_task.sh firmware-core "$TASK_DIR" '{"optimize":true}'
+      - name: Validate metadata and checksum
+        run: |
+          META=/tmp/agent-test/work/single-task/metadata.json
+          ART=/tmp/agent-test/work/single-task/output/firmware.bin
+          if [ ! -f "$META" ]; then echo "metadata.json missing" && exit 1; fi
+          if [ ! -f "$ART" ]; then echo "artifact missing" && exit 2; fi
+          CHK=$(sha256sum "$ART" | awk '{print $1}')
+          META_CHK=$(jq -r '.artifacts[0].checksum' "$META")
+          if [ "$CHK" != "$META_CHK" ]; then echo "checksum mismatch" && exit 3; fi
