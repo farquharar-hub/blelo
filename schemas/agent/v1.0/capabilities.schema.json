@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent/capabilities.schema.json",
+  "title": "Agent Capabilities",
+  "type": "object",
+  "properties": {
+    "supports_streaming": { "type": "boolean", "default": false },
+    "supports_incremental_builds": { "type": "boolean", "default": false },
+    "max_payload_bytes": { "type": "integer" },
+    "supported_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent/response.schema.json",
+  "title": "Agent Response Envelope",
+  "type": "object",
+  "required": ["schema_version","task_id","step_id","agent","action","timestamp","status"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "task_id": { "type": "string" },
+    "step_id": { "type": "string" },
+    "agent": { "type": "string" },
+    "action": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["ok","error"] },
+    "details": { "type": "object" },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "artifact.schema.json" }
+    },
+    "error": { "$ref": "error.schema.json" },
+    "capabilities": { "$ref": "capabilities.schema.json" }
+  },
+  "additionalProperties": false
+}

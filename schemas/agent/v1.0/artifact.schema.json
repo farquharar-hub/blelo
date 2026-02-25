@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent/artifact.schema.json",
+  "title": "Artifact Declaration",
+  "type": "object",
+  "required": ["path","type"],
+  "properties": {
+    "path": { "type": "string", "description": "Relative path under task_dir" },
+    "type": {
+      "type": "string",
+      "enum": ["binary","text","log","report","schema","other"]
+    },
+    "description": { "type": "string" },
+    "checksum": { "type": "string", "description": "Optional SHA256 hex" }
+  },
+  "additionalProperties": false
+}

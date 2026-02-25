@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent/error.schema.json",
+  "title": "Agent Error Envelope",
+  "type": "object",
+  "required": ["type","message"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["RuntimeError","ValidationError","ToolchainError","IOError","PermissionError","Unknown"]
+    },
+    "message": { "type": "string" },
+    "trace": { "type": "string" }
+  },
+  "additionalProperties": false
+}

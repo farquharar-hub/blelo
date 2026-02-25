@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent/request.schema.json",
+  "title": "Agent Request Envelope",
+  "type": "object",
+  "required": ["schema_version","task_id","step_id","agent","action","timestamp","context"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "task_id": { "type": "string" },
+    "step_id": { "type": "string" },
+    "agent": { "type": "string" },
+    "action": { "type": "string", "enum": ["ping","describe","prepare","run","collect"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "context": { "$ref": "task-context.schema.json" },
+    "parameters": { "type": ["object","null"], "description": "Deprecated: use context.parameters" }
+  },
+  "additionalProperties": false
+}

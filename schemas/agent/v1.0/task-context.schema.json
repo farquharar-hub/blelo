@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent/task-context.schema.json",
+  "title": "Agent Task Context",
+  "type": "object",
+  "required": ["task_dir","input_files","parameters"],
+  "properties": {
+    "task_dir": { "type": "string", "description": "Path to the task directory; agents must treat artifact paths as relative to this." },
+    "input_files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Relative paths under task_dir/input"
+    },
+    "parameters": { "type": "object", "description": "Agent-specific parameters validated against the schema returned by describe" }
+  },
+  "additionalProperties": false
+}
